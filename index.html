@@ -89,7 +89,7 @@ body:is([data-state=select],[data-state=picked],[data-state=place],[data-state=c
 #phase{font:400 clamp(13px,1.35vw,16px)/1.3 var(--big);color:#fff}
 #clock{font:400 clamp(34px,4.6vw,56px)/1.05 var(--big);color:var(--cy);height:1.05em;text-shadow:0 0 22px rgba(var(--cyr),.55);font-variant-numeric:tabular-nums}
 .track{height:4px;background:rgba(var(--cyr),.16);margin-top:4px}.track i{display:block;height:100%;background:var(--cy);transform-origin:50% 50%}
-.late #clock{color:var(--warn);text-shadow:0 0 26px var(--warn);animation:beat 1s infinite}.late .tc .track i{background:var(--warn)}@keyframes beat{0%{transform:scale(1.28)}35%,100%{transform:scale(1)}}
+.late #clock{color:#fff;text-shadow:0 0 3px #000,0 0 7px #000,0 0 16px var(--warn),0 0 26px var(--warn);animation:beat 1s infinite}.late .tc .track i{background:var(--warn)}@keyframes beat{0%{transform:scale(1.28)}35%,100%{transform:scale(1)}}
 .tr{right:var(--sr);top:var(--st);width:min(230px,27vw);text-align:right}.tr p{margin:0 0 5px;color:var(--soft2)}.tr .track{height:9px;background:rgba(var(--hotr),.18);margin:0 0 7px}.tr .track i{background:var(--hot);transform-origin:100% 50%;transition:transform .2s}
 #pyl{display:flex;gap:6px;justify-content:flex-end}#pyl i{width:24px;height:9px;background:linear-gradient(90deg,var(--hot) calc(var(--k)*100%),rgba(var(--hotr),.16) 0)}
 .tools{position:absolute;right:calc(var(--sr) + var(--ask));bottom:var(--sb);display:flex;gap:6px;z-index:5}.tools button{width:44px;padding:0;display:grid;place-items:center}.tools svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8}#muteBtn[aria-pressed=true]{color:var(--hot)}#muteBtn[aria-pressed=true] .w{display:none}
@@ -118,7 +118,7 @@ body:is([data-state=place],[data-state=repair],[data-state=combat],[data-state=c
 body:is([data-state=place],[data-state=repair]) #banner{top:calc(var(--st) + 98px)}body:is([data-state=combat],[data-state=cease]) #banner{top:auto;bottom:calc(var(--sb) + 136px)}
 body[data-state=count] #banner::before,body[data-state=count] #banner::after{background:linear-gradient(90deg,transparent,var(--hot),#fff,var(--hot),transparent)}body[data-state=count] #banner b{text-shadow:0 0 30px rgba(var(--hotr),.9)}
 #cine{position:absolute;inset:0;opacity:0;transition:opacity .5s}#cine.on{opacity:1}#cine::before,#cine::after{content:"";position:absolute;left:0;right:0;height:9vh;background:#000;transition:transform .7s}#cine::before{top:0;transform:translateY(-100%)}#cine::after{bottom:0;transform:translateY(100%)}#cine.on::before,#cine.on::after{transform:none}
-#cap{position:absolute;left:max(6vw,20px,env(safe-area-inset-left,0px));right:20px;bottom:calc(9vh + 26px);max-width:600px;opacity:0}#cap b{display:block;font:400 clamp(20px,3.1vw,38px)/1.15 var(--big);color:#fff;text-shadow:0 0 18px #000,0 0 26px rgba(var(--cyr),.7)}#cap span{font-size:18px;color:var(--ice);text-shadow:0 0 8px #000,0 0 3px #000}#cap.on{animation:cap var(--hold,3.2s) both}@keyframes cap{0%{opacity:0;transform:translateX(-30px)}12%,86%{opacity:1;transform:none}100%{opacity:0}}
+#cap{position:absolute;left:max(6vw,20px,env(safe-area-inset-left,0px));right:20px;bottom:calc(9vh + 26px);max-width:600px;opacity:0}#cap b{display:block;text-wrap:balance;font:400 clamp(20px,3.1vw,38px)/1.15 var(--big);color:#fff;text-shadow:0 0 18px #000,0 0 26px rgba(var(--cyr),.7)}#cap span{font-size:18px;color:var(--ice);text-shadow:0 0 8px #000,0 0 3px #000}#cap.on{animation:cap var(--hold,3.2s) both}@keyframes cap{0%{opacity:0;transform:translateX(-30px)}12%,86%{opacity:1;transform:none}100%{opacity:0}}
 #skipBtn{position:absolute;right:max(20px,env(safe-area-inset-right,0px));top:max(calc(9vh + 14px),calc(env(safe-area-inset-top,0px) + 8px));z-index:2;display:none}body[data-state=fly] #skipBtn{display:block}
 
 /* Sheets and results */
@@ -160,8 +160,8 @@ dl{display:flex;flex-wrap:wrap;gap:6px 30px;margin:0 0 20px}dt{color:var(--soft)
 @media(max-height:560px) and (orientation:landscape){.bc{left:calc(var(--sl) + 92px);right:calc(var(--sr) + var(--ask) + 226px);bottom:var(--row);gap:4px 7px}.touchy .bc{right:calc(var(--sr) + var(--ask) + 172px)}#hint{position:fixed;left:0;right:0;bottom:calc(var(--row) + 51px);padding:0 14px}
 #banner{top:calc(var(--st) + 64px);padding:7px 16px 9px}#banner b{font-size:clamp(20px,3.4vw,30px)}#banner span{font-size:15px}body:is([data-state=place],[data-state=repair]) #banner{display:none}body:is([data-state=combat],[data-state=cease]) #banner{bottom:calc(var(--row) + 76px)}}
 /* A phone on its side (measure in game.js sets .squat): the clock and the hint stand to the left of the field, so the camera can come closer and nothing covers the enemy */
-.squat .tc{left:var(--sl);top:calc(var(--st) + 47px);transform:none;width:136px;text-align:left}.squat #score{font-size:20px}.squat #phase{font-size:11.5px;line-height:15px;white-space:nowrap}.squat #clock{font-size:26px}.squat .tc .track i{transform-origin:0 50%}.squat #mult{position:absolute;left:62px;top:66px;min-height:0;white-space:nowrap}.squat .tr{width:112px}
-.squat #hint{left:var(--sl);right:auto;top:calc(var(--st) + 104px);bottom:auto;width:130px;padding:0;text-align:left}.squat #banner{top:6px}.squat:is([data-state=count],[data-state=combat],[data-state=cease]) #banner{top:auto;bottom:calc(var(--row) + 60px)}
+.squat .tc{left:var(--sl);top:calc(var(--st) + 47px);transform:none;width:136px;text-align:left}.squat #score{font-size:20px}.squat #phase{font-size:11.5px;line-height:15px;white-space:nowrap}.squat #clock{font-size:26px;transform-origin:0 50%}.squat .tc .track i{transform-origin:0 50%}.squat #mult{position:absolute;left:62px;top:66px;min-height:0;white-space:nowrap}.squat .tr{width:112px}
+.squat #hint{left:var(--sl);right:auto;top:calc(var(--st) + 104px);bottom:auto;width:130px;padding:0;text-align:left}.squat #banner{top:6px}.squat:is([data-state=select],[data-state=picked],[data-state=tally]) #banner{left:calc(var(--sl) + 138px);right:calc(var(--sr) + 114px)}.squat:is([data-state=count],[data-state=combat],[data-state=cease]) #banner{top:auto;bottom:calc(var(--row) + 60px)}
 /* Tablets: the foot of the screen is narrow when held upright and shallow on its side, so the controls go above the corner buttons, or into one row */
 @media(min-width:721px) and (max-width:1000px) and (min-height:561px){.bc{bottom:calc(var(--sb) + 64px)}body:is([data-state=combat],[data-state=cease]) #banner{bottom:calc(var(--sb) + 200px)}}
 @media(min-height:561px) and (min-width:1001px){.touchy .bc{flex-flow:row wrap;justify-content:center;align-items:flex-end}.touchy #touch{display:contents}.touchy #rotBtn{order:1}.touchy #scrapBtn{order:2}.touchy #dock{order:3}.touchy #putBtn{order:4}.touchy #hint{order:5;flex:0 0 100%}}
@@ -175,6 +175,8 @@ dl{display:flex;flex-wrap:wrap;gap:6px 30px;margin:0 0 20px}dt{color:var(--soft)
 @media(max-height:250px){.squat #where{display:none}.squat .tc{top:calc(var(--st) + 26px)}.squat #mult{top:45px}.squat #hint{top:calc(var(--st) + 82px);font-size:12px;line-height:1.2}}
 /* claude.ai shows visitors who are not signed in a second bar, 38px high. On phones that leaves these heights: upright mostly 540 to 600, an iPhone SE 470, on its side 240, and with larger text 368 or 188 */
 @media(max-width:720px) and (min-height:561px) and (max-height:612px){#dock>div{min-height:50px;padding:1px 12px 3px}#dock small{line-height:1.2}.mini i{width:10px;height:10px}.nx .mini i{width:9px;height:9px}.bc{gap:4px}}
+@media(max-width:520px) and (max-height:500px),(max-height:280px){#helpClose{width:calc(100% - var(--ask))}} /* where the page goes on below, a narrow button would cover half a line */
+@media(min-width:721px) and (max-width:1000px) and (min-height:561px){#hint{max-width:calc(100vw - 300px)}} /* clear of Done Early */
 @media(max-width:520px) and (max-height:500px){#help h2{font-size:17px;margin-bottom:0}#help .steps{gap:12px 8px;margin-bottom:6px}#help .steps svg{height:20px}#help .keys{line-height:1.25;margin-bottom:5px}#pause h2{margin-bottom:2px}#pause .row{margin-top:8px}}
 @media(max-width:350px) and (max-height:390px){#homeBtn{display:none}#lance{height:40px;min-height:40px;padding-bottom:7px}:is(.tools button,#skipPhase){min-height:40px}.bc{bottom:calc(var(--row) + 42px)}#end h2{font-size:19px;margin-bottom:2px}#end p{font-size:14px;margin-bottom:6px}#end dl{gap:0 16px;margin-bottom:8px}#end dt{font-size:12px;line-height:1.2}#end dd{font-size:14px}}
 @media(max-height:210px){:root{--r:28px;--st:4px}#launch button,#launch .go{min-height:40px}.tools button{min-height:40px}#homeBtn{min-height:40px}#best{display:none}}
@@ -276,9 +278,9 @@ dl{display:flex;flex-wrap:wrap;gap:6px 30px;margin:0 0 20px}dt{color:var(--soft)
 <script src="js/world-af68b867.js"></script>
 <script src="js/models-ffc0cc3e.js"></script>
 <script src="js/theatres-76338988.js"></script>
-<script src="js/menu-2a7a0018.js"></script>
+<script src="js/menu-0fa87c1c.js"></script>
 <script src="js/quality-f8d4fa42.js"></script>
 <script src="js/gate-2f7e22d9.js"></script>
-<script src="js/game-99f40639.js"></script>
+<script src="js/game-6278a98e.js"></script>
 </body>
 </html>
