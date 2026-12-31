@@ -137,10 +137,11 @@ body[data-state=count] #banner::before,body[data-state=count] #banner::after{bac
 .card{position:relative;width:min(430px,100%);display:grid;gap:14px;padding:20px 20px 18px;background:rgba(2,13,21,.95);border:1px solid var(--line)}.card::before{content:"";position:absolute;left:-1px;right:-1px;bottom:100%;height:13px;background:repeating-linear-gradient(90deg,rgba(var(--cyr),.7) 0 6.977%,transparent 0 11.628%) 0 0/100% 2px no-repeat,repeating-linear-gradient(90deg,rgba(2,13,21,.95) 0 6.977%,transparent 0 11.628%) 0 2px/100% 11px no-repeat} /* nine merlons and eight gaps, whatever the width */
 .card h2{font:400 clamp(17px,5.6vw,25px)/1.15 var(--big);color:#fff}.card .why{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;line-height:1.35}.card img{display:block;width:68px;height:68px;border-radius:22%;box-shadow:0 0 0 1px var(--line)}
 .card ol{list-style:none;margin:0;padding:0;display:grid;gap:11px;counter-reset:n}.card li{counter-increment:n;position:relative;padding-left:37px;min-height:26px;font-weight:600;line-height:1.35}.card li::before{content:counter(n);position:absolute;left:0;top:-1px;width:26px;height:26px;display:grid;place-items:center;background:rgba(var(--cyr),.22);border:1px solid var(--cy);color:#fff;font:400 13px/1 var(--big)}.card li svg{width:21px;height:21px;margin:0 1px;vertical-align:-5px;fill:none;stroke:var(--cy);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.card .note{color:var(--soft);line-height:1.35}#homeClose{width:100%;position:sticky;bottom:0;z-index:1}
+#homeGo{display:grid;place-items:center;min-height:52px;background:var(--cy);color:#00141d;font:600 18px/1 var(--txt);text-decoration:none;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}#homeGo:active{background:#fff}#homeGo:focus-visible{outline:3px solid #fff;outline-offset:-6px}#homeThere p{margin-top:9px;text-align:center;font-size:15px;color:var(--soft);overflow-wrap:anywhere;-webkit-user-select:text;user-select:text}#homeThere *{-webkit-touch-callout:default}.gated:has(#home.on) #brand{visibility:hidden} /* should the link fail, the address can still be copied or typed */
 @media(min-width:640px) and (min-height:561px){.card{width:540px;gap:20px;padding:28px 30px 26px;font-size:19px}.card h2{font-size:30px}.card img{width:92px;height:92px}.card .why{gap:20px}.card ol{gap:15px}.card li{padding-left:44px}.card li::before{width:30px;height:30px;font-size:15px}.card li svg{width:25px;height:25px;vertical-align:-6px}}
 @media(max-width:350px){.card{padding:15px 14px 14px;gap:11px;font-size:15px}.card img{width:54px;height:54px}.card .why{gap:11px}.card ol{gap:9px}.card li{padding-left:34px}}
-@media(max-height:560px) and (orientation:landscape){#home.on{padding:max(20px,env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) max(8px,env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px))}.card{width:min(720px,100%);grid-template:auto 1fr auto auto/minmax(0,1fr) minmax(0,1.2fr);gap:9px 24px;padding:13px 18px 14px;font-size:15px}.card h2{font-size:clamp(15px,2.7vw,20px)}.card .why{align-items:start}.card img{width:56px;height:56px}.card ol{grid-area:1/2/3/3;align-content:center;gap:9px}.card :is(.note,.go){grid-column:1/3}.card .go{min-height:44px}}
-@media(max-height:275px) and (orientation:landscape){.card{font-size:13.5px;gap:6px 18px;padding:9px 14px 10px}.card img{width:40px;height:40px}.card .why{gap:10px;line-height:1.25}.card ol{gap:6px}.card li{line-height:1.25;padding-left:32px}.card li::before{width:23px;height:23px;font-size:12px}.card li svg{width:18px;height:18px;vertical-align:-4px}.card .go{min-height:40px}}
+@media(max-height:560px) and (orientation:landscape){#home.on{padding:max(20px,env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) max(8px,env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px))}.card{width:min(720px,100%);grid-template:auto 1fr auto auto/minmax(0,1fr) minmax(0,1.2fr);gap:9px 24px;padding:13px 18px 14px;font-size:15px}.card h2{font-size:clamp(15px,2.7vw,20px)}.card .why{align-items:start}.card img{width:56px;height:56px}.card ol,#homeThere{grid-area:1/2/3/3;align-content:center;gap:9px}#homeThere{align-self:center}.card .note,#homeClose{grid-column:1/3}#homeClose{width:calc(100% - var(--ask))}.card .go{min-height:44px}}
+@media(max-height:275px) and (orientation:landscape){#home.on{padding-top:15px;padding-bottom:4px}.card{font-size:13.5px;gap:6px 18px;padding:9px 14px 10px}.card img{width:40px;height:40px}.card .why{gap:10px;line-height:1.25}.card ol{gap:6px}.card li{line-height:1.25;padding-left:32px}.card li::before{width:23px;height:23px;font-size:12px}.card li svg{width:18px;height:18px;vertical-align:-4px}.card .go{min-height:40px}}
 #end.on{display:grid;align-items:end;padding:0 max(5vw,20px,env(safe-area-inset-right,0px)) max(6vh,env(safe-area-inset-bottom,0px)) max(5vw,20px,env(safe-area-inset-left,0px))}#end>div{width:min(940px,100%);pointer-events:auto;animation:rise .7s cubic-bezier(.1,.9,.3,1)}@keyframes rise{from{opacity:0;transform:translateY(40px)}}
 #end::before{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(transparent,rgba(1,6,11,.86));z-index:-1}#end h2{font-size:clamp(26px,5.2vw,62px);margin-bottom:8px;text-shadow:0 0 34px rgba(var(--cyr),.8)}#end.lose h2{text-shadow:0 0 34px rgba(255,90,30,.9)}#end p{margin:0 0 14px;font-size:18px;max-width:36em}
 dl{display:flex;flex-wrap:wrap;gap:6px 30px;margin:0 0 20px}dt{color:var(--soft)}dd{font:400 clamp(17px,2vw,24px)/1.3 var(--big);color:#fff}.lose dt{color:var(--soft2)}
@@ -169,9 +170,14 @@ dl{display:flex;flex-wrap:wrap;gap:6px 30px;margin:0 0 20px}dt{color:var(--soft)
 /* The tiniest screens: an iPhone SE set to larger text (320px wide), and old phones on their side. The row of controls has to stay one row, or it reaches over the land */
 @media(max-width:350px) and (max-height:560px),(max-width:620px) and (max-height:560px) and (orientation:landscape){#touch button{padding:0 6px;font-size:14px}#dock>div,#dock .nx{min-width:43px;padding:2px 4px 3px}.bc{gap:4px}}
 @media(max-width:350px) and (max-height:560px){.bc{bottom:calc(var(--row) + 52px)}#hint{font-size:12px;line-height:1.2}}
-@media(max-width:350px){#homeBtn{padding:0 8px;font-size:14px}#homeBtn svg{display:none}#pause .row{flex-wrap:nowrap;gap:6px}#pause .row button{flex:1 1 auto;padding:0 4px;font-size:14px}}
+@media(max-width:350px){#homeBtn{padding:0 8px;font-size:14px}#homeBtn svg{display:none}#pause .row{flex-wrap:nowrap;gap:6px}#pause .row button{flex:1 1 auto;padding:0 4px;font-size:14px}}@media(max-width:350px) and (max-height:430px){#homeBtn{top:calc(var(--st) + 47px);min-height:40px}}
 @media(max-height:275px) and (orientation:landscape){#help .steps svg{height:16px}#help h2{font-size:16px;margin-bottom:0}#pause h2{margin-bottom:2px}#pause .row{margin-top:6px}#end h2{font-size:22px;margin-bottom:2px}#end p{font-size:15px;margin-bottom:6px}#end dl{gap:2px 20px;margin-bottom:8px}#end dt{font-size:13px;line-height:1.2}#end dd{font-size:15px}#end .row button{min-height:42px}}
 @media(max-height:250px){.squat #where{display:none}.squat .tc{top:calc(var(--st) + 26px)}.squat #mult{top:45px}.squat #hint{top:calc(var(--st) + 82px);font-size:12px;line-height:1.2}}
+/* claude.ai shows visitors who are not signed in a second bar, 38px high. On phones that leaves these heights: upright mostly 540 to 600, an iPhone SE 470, on its side 240, and with larger text 368 or 188 */
+@media(max-width:720px) and (min-height:561px) and (max-height:612px){#dock>div{min-height:50px;padding:1px 12px 3px}#dock small{line-height:1.2}.mini i{width:10px;height:10px}.nx .mini i{width:9px;height:9px}.bc{gap:4px}}
+@media(max-width:520px) and (max-height:500px){#help h2{font-size:17px;margin-bottom:0}#help .steps{gap:12px 8px;margin-bottom:6px}#help .steps svg{height:20px}#help .keys{line-height:1.25;margin-bottom:5px}#pause h2{margin-bottom:2px}#pause .row{margin-top:8px}}
+@media(max-width:350px) and (max-height:390px){#homeBtn{display:none}#lance{height:40px;min-height:40px;padding-bottom:7px}:is(.tools button,#skipPhase){min-height:40px}.bc{bottom:calc(var(--row) + 42px)}#end h2{font-size:19px;margin-bottom:2px}#end p{font-size:14px;margin-bottom:6px}#end dl{gap:0 16px;margin-bottom:8px}#end dt{font-size:12px;line-height:1.2}#end dd{font-size:14px}}
+@media(max-height:210px){:root{--r:28px;--st:4px}#launch button,#launch .go{min-height:40px}.tools button{min-height:40px}#homeBtn{min-height:40px}#best{display:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01s!important;animation-delay:0s!important}.opening :is(#gate,#arch,#brand,.tools,#homeBtn,#fort){transition-duration:.01s!important;transition-delay:0s!important}#cap.on{animation-duration:var(--hold,3.2s)!important}}
 </style>
 </head>
@@ -230,7 +236,7 @@ dl{display:flex;flex-wrap:wrap;gap:6px 30px;margin:0 0 20px}dt{color:var(--soft)
     <div class="keys finger"><span><b>Drag</b> Aim a Cannon or a Piece</span><span><b>Glowing Squares</b> The Gaps to Fill</span><span><b>Place</b> Set It Down</span><span><b>Scrap</b> Swap a Piece, Costs 2 Seconds</span><span><b>Tap or Hold</b> Fire</span><span><b>Sky Lance</b> Tap It When Full</span></div><div class="keys mouse"><span><b>Click</b> Place or Fire</span><span><b>Right-Click, R or Wheel</b> Rotate</span><span><b>X</b> Scrap a Piece, Costs 2 Seconds</span><span><b>Space</b> Sky Lance</span><span><b>Enter</b> Finish a Phase Early</span><span><b>P</b> Pause</span><span><b>M</b> Sound</span><span id="fullKey"><b>F</b> Full Screen</span></div>
     <button id="helpClose" class="go">Got It</button></div></section>
 
-  <section id="home" class="screen"><div class="card"><h2>On My Home Screen</h2><div class="why"><img id="homeIcon" width="68" height="68" alt=""><p>Lightkeep Can Have Its Own Icon, Just Like an App. Then It Fills the Whole Screen, and Your Sieges Are Safe There.</p></div><ol id="homeSteps"></ol><p id="homeNote" class="note" hidden>The Icon Starts Fresh. Sieges You Began Here Stay Here.</p><button id="homeClose" class="go">Got It</button></div></section>
+  <section id="home" class="screen"><div class="card"><h2 id="homeH"></h2><div class="why"><img id="homeIcon" width="68" height="68" alt=""><p id="homeWhy"></p></div><ol id="homeSteps"></ol><div id="homeThere" hidden><a id="homeGo" class="go" href="https://mattbo-dev.github.io/game-lightkeep/">Take Me There</a><p>mattbo-dev.github.io/game-lightkeep</p></div><p id="homeNote" class="note" hidden></p><button id="homeClose" class="go"></button></div></section>
 
   <div class="tools"><button id="setBtn" title="Settings" aria-label="Settings"><svg viewBox="0 0 20 20"><path d="M3 5.500h7.500M15.500 5.500H17M3 14.500h1.500M9.500 14.500H17"/><circle cx="13" cy="5.500" r="2.400"/><circle cx="7" cy="14.500" r="2.400"/></svg></button><button id="pauseBtn" title="Pause" aria-label="Pause"><svg viewBox="0 0 20 20"><path d="M7 4v12M13 4v12"/></svg></button><button id="muteBtn" title="Sound On" aria-label="Mute Sound" aria-pressed="false"><svg viewBox="0 0 20 20"><path d="M3 8v4h3l4 4V4L6 8z"/><path class="w" d="M13 7c1.500 1.500 1.500 4.500 0 6M15.500 4.500c3 3 3 8 0 11"/></svg></button><button id="fullBtn" title="Full Screen" aria-label="Full Screen"><svg viewBox="0 0 20 20"><path d="M3 7V3h4M13 3h4v4M17 13v4h-4M7 17H3v-4"/></svg></button></div>
 </div>
@@ -261,18 +267,18 @@ dl{display:flex;flex-wrap:wrap;gap:6px 30px;margin:0 0 20px}dt{color:var(--soft)
 }
 </script>
 <script src="lib/three.min.js"></script>
-<script src="js-d36fac1b/gfx.js"></script>
-<script src="js-d36fac1b/synth.js"></script>
-<script src="js-d36fac1b/cannon.js"></script>
-<script src="js-d36fac1b/score.js"></script>
-<script src="js-d36fac1b/palettes.js"></script>
-<script src="js-d36fac1b/castle.js"></script>
-<script src="js-d36fac1b/world.js"></script>
-<script src="js-d36fac1b/models.js"></script>
-<script src="js-d36fac1b/theatres.js"></script>
-<script src="js-d36fac1b/menu.js"></script>
-<script src="js-d36fac1b/quality.js"></script>
-<script src="js-d36fac1b/gate.js"></script>
-<script src="js-d36fac1b/game.js"></script>
+<script src="js/gfx-7fa841ce.js"></script>
+<script src="js/synth-070f23b2.js"></script>
+<script src="js/cannon-19a0ade4.js"></script>
+<script src="js/score-5eda2fcc.js"></script>
+<script src="js/palettes-d709f398.js"></script>
+<script src="js/castle-238ebcc5.js"></script>
+<script src="js/world-af68b867.js"></script>
+<script src="js/models-ffc0cc3e.js"></script>
+<script src="js/theatres-76338988.js"></script>
+<script src="js/menu-2a7a0018.js"></script>
+<script src="js/quality-f8d4fa42.js"></script>
+<script src="js/gate-2f7e22d9.js"></script>
+<script src="js/game-99f40639.js"></script>
 </body>
 </html>
