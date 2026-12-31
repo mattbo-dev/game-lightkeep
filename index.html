@@ -180,6 +180,12 @@ dl{display:flex;flex-wrap:wrap;gap:6px 30px;margin:0 0 20px}dt{color:var(--soft)
 @media(max-width:520px) and (max-height:500px){#help h2{font-size:17px;margin-bottom:0}#help .steps{gap:12px 8px;margin-bottom:6px}#help .steps svg{height:20px}#help .keys{line-height:1.25;margin-bottom:5px}#pause h2{margin-bottom:2px}#pause .row{margin-top:8px}}
 @media(max-width:350px) and (max-height:390px){#homeBtn{display:none}#lance{height:40px;min-height:40px;padding-bottom:7px}:is(.tools button,#skipPhase){min-height:40px}.bc{bottom:calc(var(--row) + 42px)}#end h2{font-size:19px;margin-bottom:2px}#end p{font-size:14px;margin-bottom:6px}#end dl{gap:0 16px;margin-bottom:8px}#end dt{font-size:12px;line-height:1.2}#end dd{font-size:14px}}
 @media(max-height:210px){:root{--r:28px;--st:4px}#launch button,#launch .go{min-height:40px}.tools button{min-height:40px}#homeBtn{min-height:40px}#best{display:none}}
+/* iPads and tablets like them (the script below sets .pad): a child holds them farther away than a phone, so running text is 18px or more and labels 15px or more. A slim window beside another app keeps the phone's sizes */
+@media(min-width:700px) and (min-height:561px){.pad body{font-size:18px}.pad button{font-size:18px}.pad button.go{font-size:20px}.pad #homeBtn{font-size:17px}.pad [data-tip]::after{font-size:18px;max-width:280px}.pad #gateWait{font-size:20px}
+.pad .rows>div{grid-template-columns:114px minmax(0,1fr)}.pad .rows h3{font-size:18px}.pad .seg button{font-size:17px;padding:0 2px}.pad #launch small{font-size:15px;line-height:1.15;white-space:normal}.pad #thName{font-size:17px}
+.pad #phase{font-size:17px}.pad #mult{min-height:26px}.pad #dock small{font-size:16px}.pad .pop{font-size:18px}.pad .pop.big{font-size:23px}.pad #banner span{font-size:clamp(18px,1.9vw,23px)}.pad body:is([data-state=place],[data-state=repair],[data-state=combat],[data-state=cease]) #banner b{font-size:clamp(20px,2.1vw,26px)}.pad body:is([data-state=place],[data-state=repair],[data-state=combat],[data-state=cease]) #banner span{font-size:18px}.pad #cap span{font-size:20px}
+.pad .sheet{width:min(1080px,100%)}.pad #pause .sheet{width:min(560px,100%)}.pad .now,.pad .tip{font-size:18px;margin-left:124px}.pad #leave{font-size:18px}.pad .steps b{font-size:20px}.pad .card{font-size:20px}.pad #homeThere p{font-size:18px}.pad #end p{font-size:20px}}
+@media(min-width:700px) and (max-width:979px) and (min-height:561px){.pad #setup{gap:6px 18px}.pad.framed #setup{grid-template-columns:minmax(0,.84fr) minmax(0,1fr)}.pad #setup>div{grid-template-columns:78px minmax(0,1fr);gap:6px}.pad #thName{font-size:19px}.pad #brand{width:min(calc(100vw - 290px),520px)}.pad .gated #brand{width:min(66vw,92vh,1040px)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01s!important;animation-delay:0s!important}.opening :is(#gate,#arch,#brand,.tools,#homeBtn,#fort){transition-duration:.01s!important;transition-delay:0s!important}#cap.on{animation-duration:var(--hold,3.2s)!important}}
 </style>
 </head>
@@ -245,6 +251,7 @@ dl{display:flex;flex-wrap:wrap;gap:6px 30px;margin:0 0 20px}dt{color:var(--soft)
 <script>
 {
   if (self !== top) document.documentElement.classList.add('framed'); // inside another page, such as claude.ai
+  if (Math.min(screen.width, screen.height) >= 600 && (matchMedia('(pointer: coarse)').matches || /^Apple/.test(navigator.vendor || '') && navigator.maxTouchPoints > 1)) document.documentElement.classList.add('pad'); // a tablet, also one in a keyboard case. A Mac has no touch points
   // Title lettering: each glyph is a light-rail path on an 80 x 100 cell, standing on a row of battlements.
   const L = { L: 'M0 0V100H62', I: 'M0 0V100', G: 'M72 0H16L0 16V84L16 100H72V52H40', H: 'M0 0V100M70 0V100M14 50H70', T: 'M0 0H74M37 14V100', K: 'M0 0V100M66 0L16 50L66 100', E: 'M66 0H0V100H66M14 50H54', P: 'M0 100V0H54L70 16V42L54 58H14' }, W = { L: 62, I: 0, G: 72, H: 70, T: 74, K: 66, E: 66, P: 70 };
   let x = 0, d = ''; for (const c of 'LIGHTKEEP') { d += `<g transform="translate(${x} 0)">${['g', 'k', 'l'].map(k => `<path class="${k}" pathLength="1" d="${L[c]}"/>`).join('')}</g>`; x += W[c] + 34; }
